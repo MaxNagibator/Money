@@ -1,4 +1,4 @@
-import type { RouteLocation, RouteRecordRaw } from 'vue-router'
+﻿import type { RouteLocation, RouteRecordRaw } from 'vue-router'
 import { describe, expect, it } from 'vitest'
 import { buildRoutes, toAccountRedirect } from './routes'
 
@@ -20,11 +20,12 @@ describe('buildRoutes', () => {
     expect(routes.at(-1)).toBe('/:pathMatch(.*)*')
   })
 
-  it('открыты без входа только главная, настройки, вход, регистрация, страницы Account и страница не найдена', () => {
+  it('открыты без входа только главная, файлы, настройки, вход, регистрация, страницы Account и страница не найдена', () => {
     const open = buildRoutes([]).filter(route => route.meta?.isPublic === true)
 
     expect(paths(open)).toEqual([
       '/',
+      '/file-drop',
       '/settings',
       '/login',
       '/register',

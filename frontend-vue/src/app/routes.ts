@@ -1,4 +1,4 @@
-import type { RouteLocation, RouteRecordRaw } from 'vue-router'
+﻿import type { RouteLocation, RouteRecordRaw } from 'vue-router'
 import { ACCESS_DENIED_NOTICE, INVALID_USER_NOTICE, LOCKOUT_NOTICE, LOGIN_NOTICES } from '@/shared/ui/login-notice'
 
 export function toAccountRedirect(name: string) {
@@ -56,6 +56,12 @@ const appRoutes: RouteRecordRaw[] = [
     name: 'cars',
     meta: { ownHeading: true, title: 'Машинки' },
     component: () => import('@/pages/CarsPage.vue'),
+  },
+  {
+    path: '/file-drop',
+    name: 'file-drop',
+    meta: { isPublic: true, title: 'Файлы' },
+    component: () => import('@/pages/FileDropPage.vue'),
   },
   {
     path: '/settings',

@@ -1,4 +1,4 @@
-import { OFFLINE_COPY_HEADER } from './offline-caches'
+﻿import { OFFLINE_COPY_HEADER } from './offline-caches'
 
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api'
 export const API_TIMEOUT_MS = 100_000
@@ -125,4 +125,19 @@ async function retarget(request: Request): Promise<Request> {
 
 function trimSlash(pathname: string): string {
   return pathname.endsWith('/') ? pathname.slice(0, -1) : pathname
+}
+
+export async function fileDropFetch(key: string, method: string, id: string, body?: FormData): Promise<Response> {
+  const base = trimSlash(await resolveApiBaseUrl())
+  const path = id ? `/file-drop/${encodeURIComponent(id)}` : '/file-drop'
+
+  return fetch(base + path, {
+    method,
+    body: body ?? null,
+    headers: { 'X-Auth-Header': key },
+    cache: 'no-store',
+    credentials: 'omit',
+    redirect: 'error',
+    signal: AbortSignal.timeout(API_TIMEOUT_MS),
+  })
 }
