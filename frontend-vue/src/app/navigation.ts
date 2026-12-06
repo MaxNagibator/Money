@@ -1,4 +1,4 @@
-import {
+﻿import {
   mdAttachMoney,
   mdCategory,
   mdElectricCar,
@@ -32,6 +32,8 @@ export interface NavAccess {
   userName: string | null
 }
 
+const filesEntry: NavItem = { title: 'Файлы', to: '/file-drop', icon: mdList, testId: 'nav-file-drop' }
+
 const authorizedEntries: NavEntry[] = [
   {
     title: 'Операции',
@@ -46,10 +48,12 @@ const authorizedEntries: NavEntry[] = [
   },
   { title: 'Долги', to: '/debts', icon: mdAttachMoney, testId: 'nav-debts' },
   { title: 'Авто', to: '/cars', icon: mdElectricCar, testId: 'nav-cars' },
+  filesEntry,
   { title: 'Настройки', to: '/settings', icon: mdSettingsApplications, testId: 'nav-settings' },
 ]
 
 const anonymousEntries: NavEntry[] = [
+  filesEntry,
   { title: 'Регистрация', to: '/register', icon: mdPerson, testId: 'nav-sign-up' },
   { title: 'Вход', to: '/login', icon: mdPassword, testId: 'nav-sign-in' },
 ]

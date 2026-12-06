@@ -404,3 +404,5 @@ backend/Money.Api/appsettings.Development.json
 
 # кэш pnpm, оседает здесь при запуске pnpm в контейнере
 .pnpm-store/
+
+.file-drop/

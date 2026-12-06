@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+﻿import { describe, expect, it } from 'vitest'
 import type { NavEntry } from './navigation'
 import { buildNavigation, isNavGroup } from './navigation'
 
@@ -11,17 +11,17 @@ function paths(entries: NavEntry[]): string[] {
 }
 
 describe('buildNavigation', () => {
-  it('без сессии видны только регистрация и вход', () => {
+  it('без сессии видны файлы, регистрация и вход', () => {
     const entries = buildNavigation({ isAuthenticated: false, userName: null })
 
-    expect(titles(entries)).toEqual(['Регистрация', 'Вход'])
-    expect(paths(entries)).toEqual(['/register', '/login'])
+    expect(titles(entries)).toEqual(['Файлы', 'Регистрация', 'Вход'])
+    expect(paths(entries)).toEqual(['/file-drop', '/register', '/login'])
   })
 
   it('с сессией видны разделы без регистрации и входа', () => {
     const entries = buildNavigation({ isAuthenticated: true, userName: 'ivan' })
 
-    expect(titles(entries)).toEqual(['Операции', 'Долги', 'Авто', 'Настройки', 'ivan'])
+    expect(titles(entries)).toEqual(['Операции', 'Долги', 'Авто', 'Файлы', 'Настройки', 'ivan'])
     expect(paths(entries)).not.toContain('/register')
     expect(paths(entries)).not.toContain('/login')
   })
