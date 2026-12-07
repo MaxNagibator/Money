@@ -83,10 +83,10 @@ public class FileDropController(IConfiguration configuration, IWebHostEnvironmen
     [HttpGet("{id:guid}", Name = "DownloadFileDrop")]
     public IActionResult Download(Guid id) => DownloadFile(id);
 
-    [HttpGet("public/{id:guid}", Name = "DownloadPublicFileDrop")]
-    public IActionResult DownloadPublic(Guid id) => DownloadFile(id);
+    [AcceptVerbs("GET", "HEAD", Route = "public/{id:guid}", Name = "DownloadPublicFileDrop")]
+    public IActionResult DownloadPublic(Guid id) => DownloadFile(id, serveImageInline: true);
 
-    private IActionResult DownloadFile(Guid id)
+    private IActionResult DownloadFile(Guid id, bool serveImageInline = false)
     {
         try
         {
@@ -102,7 +102,9 @@ public class FileDropController(IConfiguration configuration, IWebHostEnvironmen
                 _ => "application/octet-stream",
             };
             Response.Headers.CacheControl = "no-store";
-            return File(stream, contentType, name);
+            return serveImageInline && contentType is "image/jpeg" or "image/png"
+                ? File(stream, contentType)
+                : File(stream, contentType, name);
         }
         catch (IOException ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
         {
