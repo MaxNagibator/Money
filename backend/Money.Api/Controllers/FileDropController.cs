@@ -86,12 +86,19 @@ public class FileDropController(IConfiguration configuration, IWebHostEnvironmen
     [AcceptVerbs("GET", "HEAD", Route = "public/{id:guid}", Name = "DownloadPublicFileDrop")]
     public IActionResult DownloadPublic(Guid id) => DownloadFile(id, serveImageInline: true);
 
-    private IActionResult DownloadFile(Guid id, bool serveImageInline = false)
+    [AcceptVerbs("GET", "HEAD", Route = "public/{id:guid}.{extension}", Name = "DownloadPublicFileDropWithExtension")]
+    public IActionResult DownloadPublicWithExtension(Guid id, string extension) =>
+        DownloadFile(id, serveImageInline: true, requestedExtension: extension);
+
+    private IActionResult DownloadFile(Guid id, bool serveImageInline = false, string? requestedExtension = null)
     {
         try
         {
             var directory = FileDirectory(id);
             var name = System.IO.File.ReadAllText(Path.Combine(directory, "name"));
+            if (requestedExtension != null && !string.Equals(requestedExtension, GetPublicExtension(name), StringComparison.OrdinalIgnoreCase))
+                return NotFound();
+
             var stream = System.IO.File.Open(Path.Combine(directory, "data"), FileMode.Open,
                 FileAccess.Read, FileShare.Read | FileShare.Delete);
             Response.Headers["X-Content-Type-Options"] = "nosniff";
@@ -163,7 +170,13 @@ public class FileDropController(IConfiguration configuration, IWebHostEnvironmen
     private StoredFile Describe(Guid id, string name, long size) =>
         new(id, name, size,
             Url.RouteUrl("DownloadFileDrop", new { id })!,
-            Url.RouteUrl("DownloadPublicFileDrop", new { id })!);
+            GetPublicExtension(name) is { } extension
+                ? Url.RouteUrl("DownloadPublicFileDropWithExtension", new { id, extension })!
+                : Url.RouteUrl("DownloadPublicFileDrop", new { id })!);
+
+    private static string? GetPublicExtension(string name) =>
+        Path.GetExtension(name) is { Length: > 1 } extension ? extension[1..] : null;
+
 
     public sealed record StoredFile(Guid Id, string Name, long Size, string Url, string PublicUrl);
 }
